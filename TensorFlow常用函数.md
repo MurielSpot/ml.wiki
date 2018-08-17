@@ -1,6 +1,6 @@
 ## tf.cast
-`tf.cast(`
-    `x,`
-    `dtype,`
-    `name=None`
-`)`
+`tf.cast(
+    x,
+    dtype,
+    name=None
+)`
