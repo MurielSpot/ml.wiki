@@ -1,9 +1,12 @@
 ## tf.cast
-`tf.cast(
+```
+tf.cast(
     x,
     dtype,
     name=None
-)`
+)
+```
+
 Casts a tensor to a new type.
 The operation casts `x` (in case of Tensor) or `x.values` (in case of SparseTensor) to `dtype`.
 
