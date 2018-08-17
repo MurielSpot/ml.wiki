@@ -1,3 +1,7 @@
+tf.cast
+tf.assign
+tf.eye
+
 ## tf.cast
 ```
 tf.cast(
@@ -79,4 +83,73 @@ def test_2():
         print(sess.run(a)) # => [10 20] 
         print(sess.run(c)) # => [30 50] 运行c的时候，由于c中含有b，所以b也被运行了
         print(sess.run(a)) # => [20 30]
+```
+
+## tf.eye
+Aliases:
+* tf.eye
+* tf.linalg.eye
+
+```
+tf.eye(
+    num_rows,
+    num_columns=None,
+    batch_shape=None,
+    dtype=tf.float32,
+    name=None
+)
+```
+Construct an identity matrix, or a batch of matrices.
+
+Args:
+* num_rows: Non-negative int32 scalar Tensor giving the number of rows in each batch matrix.
+* num_columns: Optional non-negative int32 scalar Tensor giving the number of columns in each batch matrix. Defaults to num_rows.
+* batch_shape: A list or tuple of Python integers or a 1-D int32 Tensor. If provided, the returned Tensor will have leading batch dimensions of this shape.
+* dtype: The type of an element in the resulting Tensor
+* name: A name for this Op. Defaults to "eye".
+
+Returns:
+A Tensor of shape batch_shape + [num_rows, num_columns]
+
+```
+import tensorflow as tf
+
+# Construct a batch of 3 identity matricies, each 2 x 3.
+x = tf.eye(2,3,batch_shape=[1,3])
+
+with tf.Session() as sess:
+    sess.run(tf.global_variables_initializer())
+    print("x\n",sess.run(x))
+    print("x[0,:,:]\n",sess.run(x[0,:,:]))
+    print("x[0,1,:]\n",sess.run(x[0,1,:]))
+    print("x[0,1,0]\n",sess.run(x[0,1,0]))
+```
+```
+输出：
+x
+ [[[[1. 0. 0.]
+   [0. 1. 0.]]
+
+  [[1. 0. 0.]
+   [0. 1. 0.]]
+
+  [[1. 0. 0.]
+   [0. 1. 0.]]]]
+
+x[0,:,:]
+ [[[1. 0. 0.]
+  [0. 1. 0.]]
+
+ [[1. 0. 0.]
+  [0. 1. 0.]]
+
+ [[1. 0. 0.]
+  [0. 1. 0.]]]
+
+x[0,1,:]
+ [[1. 0. 0.]
+ [0. 1. 0.]]
+
+x[0,1,0]
+ [1. 0. 0.]
 ```
