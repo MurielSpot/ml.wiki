@@ -1,6 +1,6 @@
-tf.cast
-tf.assign
-tf.eye
+* tf.cast
+* tf.assign
+* tf.eye
 
 ## tf.cast
 ```
@@ -179,5 +179,26 @@ Returns:
 A Tensor of type output_type.
 
 ```
+import tensorflow as tf
 
+x = tf.Variable([[1,2,3],
+                 [4,5,6],
+                 [7,8,0]],tf.float32)
+xi = tf.argmax(x,1)#axis=1时，比较每个数组里的值。
+
+y=tf.Variable([[[11,22],[44,55],[66,77]],
+               [[77,88],[99,10],[101,10]]],tf.float32)
+yi=tf.argmax(y,0)#axis=0时，比较所有数组的大小，比较时比较的是数组对应位置的值，如果数组长度不一样，则比较数组和的大小。
+
+with tf.Session() as sess:
+    sess.run(tf.global_variables_initializer())
+    print(sess.run(xi))
+    print(sess.run(yi))
+
+    '''
+    [2 2 1]#x里，第一行最大的值在位置2，第二行在位置2，第三行在位置1.
+    [1 1[1 0]]#y里，有两个大数组，形状都为x,x[x,x]，共六个值，
+    #第一个值为位置1的数组更大，即77，第二个值位置1的数组更大，即88，
+    #第四个值为位置0的数组更大，即55.
+    '''
 ```
