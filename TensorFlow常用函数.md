@@ -1,6 +1,8 @@
 * tf.cast
 * tf.assign
 * tf.eye
+* tf.constant
+
 
 ## tf.cast
 ```
@@ -220,3 +222,23 @@ The resulting tensor is populated with values of type dtype, as specified by arg
 The argument value can be a constant value, or a list of values of type dtype. If value is a list, then the length of the list must be less than or equal to the number of elements implied by the shape argument (if specified). In the case where the list length is less than the number of elements specified by shape, the last element in the list will be used to fill the remaining entries.
 The argument shape is optional. If present, it specifies the dimensions of the resulting tensor. If not present, the shape of value is used.
 If the argument dtype is not specified, then the type is inferred from the type of value.
+
+```
+import tensorflow as tf
+
+sess = tf.InteractiveSession()
+
+# 数据形状，选填，默认为value的shape，
+# 设置时不得比value小，可以比value阶数、维度更高，超过部分按value提供最后一个数字填充。
+# 函数里还有一个verify_shape，默认为false。
+# verify_shape：是否验证value的shape和指定shape相符，若设为True则进行验证，不相符时会抛出异常
+cons1 = tf.constant([1, 2, 3],tf.int32,shape=[2,3])
+
+print(sess.run(cons1))
+'''
+[[1 2 3]
+ [3 3 3]]
+'''
+```
+
+
