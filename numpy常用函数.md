@@ -1,5 +1,6 @@
 * 随机数
     * numpy.random.rand(d0, d1, ..., dn)
+    * numpy.random.seed(seed=None)
     * numpy.random.RandomState(seed=None)
 
 ## numpy.random.rand(d0, d1, ..., dn)
@@ -35,6 +36,15 @@ print(np.random.rand(2,2,3))
   [0.82061193 0.98678864 0.17342595]]]
 '''
 ```
+
+## numpy.random.seed(seed=None)
+Seed the generator.
+
+This method is called when RandomState is initialized. It can be called again to re-seed the generator. For details, see RandomState.
+
+Parameters:	
+* seed : int or 1-d array_like, optional
+Seed for RandomState. Must be convertible to 32 bit unsigned integers.
 
 ## class numpy.random.RandomState(seed=None)
 Container for the Mersenne Twister pseudo-random number generator.
