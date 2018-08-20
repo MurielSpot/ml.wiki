@@ -1,7 +1,40 @@
 * 随机数
+    * numpy.random.random(size=None)
     * numpy.random.rand(d0, d1, ..., dn)
     * numpy.random.seed(seed=None)
     * numpy.random.RandomState(seed=None)
+
+## numpy.random.random(size=None)
+Return random floats in the half-open interval [0.0, 1.0).
+
+Results are from the “continuous uniform” distribution over the stated interval. To sample Unif[a, b), b > a multiply the output of random_sample by (b-a) and add a:
+
+(b - a) * random_sample() + a
+Parameters:	
+* size : int or tuple of ints, optional
+Output shape. If the given shape is, e.g., (m, n, k), then m * n * k samples are drawn. Default is None, in which case a single value is returned.
+
+Returns:	
+* out : float or ndarray of floats
+Array of random floats of shape size (unless size=None, in which case a single float is returned).
+
+```
+import numpy as np
+
+x=np.random.random()
+# (b - a) * random_sample() + a，可以用来取到[a,b)范围内的值。
+y=np.multiply((100-10),np.random.random((3,3)))+10
+
+print(x)
+print(y)
+
+'''
+0.5952583452955054
+[[17.58429629 59.02463976 53.6461121 ]
+ [37.03885257 28.90385806 51.09457366]
+ [83.01097612 66.1228817  14.18138882]]
+'''
+```
 
 ## numpy.random.rand(d0, d1, ..., dn)
 Random values in a given shape.
