@@ -1,5 +1,6 @@
 * 随机数
-    * numpy.random.RandomState
+    * numpy.random.rand(d0, d1, ..., dn)
+    * numpy.random.RandomState(seed=None)
 
 ## numpy.random.rand(d0, d1, ..., dn)
 Random values in a given shape.
@@ -7,12 +8,33 @@ Random values in a given shape.
 Create an array of the given shape and populate it with random samples from a uniform distribution over [0, 1).
 
 Parameters:	
-1. d0, d1, …, dn : int, optional
-1. The dimensions of the returned array, should all be positive. If no argument is given a single Python float is returned.
+* d0, d1, …, dn : int, optional
+The dimensions of the returned array, should all be positive. If no argument is given a single Python float is returned.
 
 Returns:	
-out : ndarray, shape (d0, d1, ..., dn)
+* out : ndarray, shape (d0, d1, ..., dn)
 Random values.
+
+```
+import numpy as np
+
+print(np.random.rand())
+#print(np.random.rand([2,3]))不能这样写
+print(np.random.rand(2,2))
+print(np.random.rand(2,2,3))
+
+'''输出：
+0.1218575009647963
+
+[[0.30678654 0.8458272 ]
+ [0.85886066 0.31201476]]
+
+[[[0.39380715 0.73829468 0.58645726]
+  [0.38778235 0.44702276 0.60092384]]
+ [[0.28570171 0.36666871 0.17261848]
+  [0.82061193 0.98678864 0.17342595]]]
+'''
+```
 
 ## class numpy.random.RandomState(seed=None)
 Container for the Mersenne Twister pseudo-random number generator.
